@@ -132,3 +132,37 @@ document.addEventListener("keydown", (event) => {
         closeProjectDemo();
     }
 });
+
+
+
+/* =========================================================
+   IN-CARD DEMO PREVIEW (plays on hover)
+========================================================= */
+document.querySelectorAll(".project-card").forEach((card) => {
+
+    const preview = card.querySelector(".card-video");
+
+    if (!preview) return;
+
+    const startPreview = () => {
+
+        const playRequest = preview.play();
+
+        if (playRequest && typeof playRequest.catch === "function") {
+            playRequest.catch(() => {});
+        }
+
+    };
+
+    const stopPreview = () => {
+
+        preview.pause();
+
+        preview.currentTime = 0;
+
+    };
+
+    card.addEventListener("mouseenter", startPreview);
+    card.addEventListener("mouseleave", stopPreview);
+
+});
