@@ -166,3 +166,64 @@ document.querySelectorAll(".project-card").forEach((card) => {
     card.addEventListener("mouseleave", stopPreview);
 
 });
+
+
+/* =========================================================
+   CERTIFICATE VIEWER MODAL
+========================================================= */
+const certModal = document.getElementById("certificateModal");
+const certImage = document.getElementById("certificateImage");
+const certTitle = document.getElementById("certificateTitle");
+const certOpenLink = document.getElementById("certificateOpen");
+
+function openCertificate(event) {
+    event.preventDefault();
+    if (!certModal || !certImage) return;
+
+    const trigger = event.currentTarget;
+    const imagePath = trigger.dataset.certImage;
+    const title = trigger.dataset.certTitle;
+
+    if (!imagePath) return;
+
+    certImage.src = imagePath;
+    certImage.alt = title || "Certificate";
+
+    if (certTitle) {
+        certTitle.textContent = title || "Certificate";
+    }
+
+    if (certOpenLink) {
+        certOpenLink.href = imagePath;
+    }
+
+    certModal.classList.add("active");
+    certModal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("cert-modal-open");
+}
+
+function closeCertificate() {
+    if (!certModal) return;
+
+    certModal.classList.remove("active");
+    certModal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("cert-modal-open");
+
+    if (certImage) {
+        certImage.removeAttribute("src");
+    }
+}
+
+document.querySelectorAll("[data-cert-image]").forEach((trigger) => {
+    trigger.addEventListener("click", openCertificate);
+});
+
+document.querySelectorAll("[data-close-cert]").forEach((control) => {
+    control.addEventListener("click", closeCertificate);
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && certModal?.classList.contains("active")) {
+        closeCertificate();
+    }
+});
