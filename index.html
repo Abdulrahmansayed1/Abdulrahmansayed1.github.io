@@ -1069,6 +1069,13 @@
                 generative AI, within a banking training program.
             </p>
 
+            <button class="cert-view" type="button"
+                    data-cert-image="certificates/cib-generative-ai.jpg"
+                    data-cert-title="CIB Summer Internship Program · Generative AI — Certificate of Attendance (July 2026)">
+                <i class="fa-solid fa-file-image" aria-hidden="true"></i>
+                View Certificate
+            </button>
+
         </article>
 
 
@@ -1093,6 +1100,13 @@
                 F1 0.772 and Recall 0.821.
             </p>
 
+            <button class="cert-view" type="button"
+                    data-cert-image="certificates/depi-data-scientist.jpg"
+                    data-cert-title="Digital Egypt Pioneers Program (DEPI) · Data Scientist — Certificate of Achievement (Nov 2025 – Jul 2026)">
+                <i class="fa-solid fa-file-image" aria-hidden="true"></i>
+                View Certificate
+            </button>
+
         </article>
 
 
@@ -1115,6 +1129,14 @@
                 engineering, training, evaluation and optimization.
             </p>
 
+            <!-- NTI certificate not received yet. When it arrives: add
+                 certificates/nti-machine-learning.jpg to the repo, then replace the
+                 button below with the same markup used on the other cards. -->
+            <button class="cert-view is-pending" type="button" disabled aria-disabled="true">
+                <i class="fa-solid fa-hourglass-half" aria-hidden="true"></i>
+                Certificate coming soon
+            </button>
+
         </article>
 
 
@@ -1122,7 +1144,8 @@
 
 
     <p class="cert-note">
-        Certificates available on request.
+        CIB and DEPI certificates are viewable above.
+        The NTI certificate will be added soon.
     </p>
 
 
@@ -1343,6 +1366,20 @@
             <source src="videos/demo.mp4" type="video/mp4">
             Your browser does not support video playback.
         </video>
+    </div>
+</div>
+
+<!-- ================= CERTIFICATE VIEWER ================= -->
+
+<div class="cert-modal" id="certificateModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Certificate">
+    <div class="cert-modal-backdrop" data-close-cert></div>
+    <div class="cert-modal-panel">
+        <button class="cert-modal-close" type="button" aria-label="Close certificate" data-close-cert>
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+        <p class="cert-modal-title" id="certificateTitle">Certificate</p>
+        <img class="cert-modal-image" id="certificateImage" alt="">
+        <a class="cert-modal-open" id="certificateOpen" href="#" target="_blank" rel="noopener">Open full size</a>
     </div>
 </div>
 
