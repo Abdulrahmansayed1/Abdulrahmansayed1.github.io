@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta name="description" content="Case study: TF-IDF word and character n-grams with a linear SVM classify short statements into seven mental-health categories, reaching 0.795 accuracy and 0.747 macro-F1 on 10,069 held-out statements.">
+
+    <title>Mental Health Text Classification | Case Study</title>
+
+    <!-- Theme (applied before paint so there is no flash) -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                if (saved === 'light' || saved === 'dark') {
+                    document.documentElement.setAttribute('data-theme', saved);
+                }
+            } catch (error) {}
+        })();
+    </script>
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- CSS -->
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <!-- Theme, components and case study styles -->
+    <link
+        rel="stylesheet"
+        href="theme.css"
+    >
+
+
+    <!-- Social preview (WhatsApp, LinkedIn, X) -->
+    <meta name="theme-color" content="#06111c">
+    <meta name="author" content="Abdulrahman Sayed">
+
+    <link rel="canonical" href="https://abdulrahmansayed1.github.io/nlp-case-study.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Abdulrahman Sayed">
+    <meta property="og:title" content="Mental Health Text Classification | Case Study">
+    <meta property="og:description" content="Case study: TF-IDF word and character n-grams with a linear SVM classify short statements into seven mental-health categories, reaching 0.795 accuracy and 0.747 macro-F1 on 10,069 held-out statements.">
+    <meta property="og:url" content="https://abdulrahmansayed1.github.io/nlp-case-study.html">
+    <meta property="og:image" content="https://abdulrahmansayed1.github.io/images/og-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Abdulrahman Sayed, AI and machine learning student">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mental Health Text Classification | Case Study">
+    <meta name="twitter:description" content="Case study: TF-IDF word and character n-grams with a linear SVM classify short statements into seven mental-health categories, reaching 0.795 accuracy and 0.747 macro-F1 on 10,069 held-out statements.">
+    <meta name="twitter:image" content="https://abdulrahmansayed1.github.io/images/og-preview.jpg">
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <a href="index.html" class="logo">
+        AS<span>.</span>
+    </a>
+
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="index.html">Home</a>
+        </li>
+
+        <li>
+            <a href="index.html#about">About</a>
+        </li>
+
+        <li>
+            <a href="index.html#projects">Projects</a>
+        </li>
+
+        <li>
+            <a href="index.html#certifications">Certifications</a>
+        </li>
+
+        <li>
+            <a href="index.html#contact">Contact</a>
+        </li>
+
+    </ul>
+
+
+    <div class="nav-actions">
+
+        <a
+            class="nav-cta"
+            href="mailto:abdelrahmansayed01120824518@gmail.com?subject=Opportunity%20for%20Abdulrahman%20Sayed"
+        >
+            <span class="dot" aria-hidden="true"></span>
+            Open to work
+        </a>
+
+        <button
+            class="theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Switch to light mode"
+            aria-pressed="false"
+        >
+            <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+
+    </div>
+
+
+    <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+    >
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+</nav>
+
+
+<main class="case-main">
+    <header class="case-hero">
+
+        <a class="case-back" href="index.html#projects">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            All projects
+        </a>
+
+        <p class="case-kicker">
+            Case study &middot; NLP &middot; Text classification
+        </p>
+
+        <h1>
+            Mental Health Text Classification
+        </h1>
+
+        <p class="case-lede">
+            Sorting short free-text statements into seven mental-health
+            categories with a classical NLP pipeline: TF-IDF over word and
+            character n-grams, then a linear SVM. The final model reaches
+            79.5% accuracy and 0.747 macro-F1 on 10,069 held-out statements,
+            against 74.3% and 0.693 for the baseline it replaced.
+        </p>
+
+
+        <div class="case-metrics">
+
+            <div>
+                <strong>0.795</strong>
+                <span>Accuracy, held-out test</span>
+            </div>
+
+            <div>
+                <strong>0.747</strong>
+                <span>Macro-F1</span>
+            </div>
+
+            <div>
+                <strong>10,069</strong>
+                <span>Statements in the test set</span>
+            </div>
+
+            <div>
+                <strong>7</strong>
+                <span>Categories</span>
+            </div>
+
+        </div>
+
+
+        <div class="case-actions">
+
+            <a
+                class="primary-btn"
+                href="https://github.com/Abdulrahmansayed1/nlp-mental-health-classification"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <i class="fa-brands fa-github"></i>
+                Code on GitHub
+            </a>
+
+            <a class="secondary-btn" href="#demo">
+                <i class="fa-solid fa-play"></i>
+                Watch the demo
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <section class="case-section">
+
+        <h2>The problem</h2>
+
+        <p>
+            The task is to read a short statement someone wrote about how
+            they feel and put it in one of seven categories: Anxiety,
+            Bipolar, Depression, Normal, Personality disorder, Stress or
+            Suicidal. The text is casual, short and often misspelled, so
+            the usual clean-document assumptions do not hold.
+        </p>
+
+        <p>
+            The classes are also lopsided. In the test set Normal has 3,080
+            statements and Depression 3,012, while Personality disorder has
+            178. A single accuracy figure hides that, so every model here
+            was judged on macro-F1 as well as accuracy.
+        </p>
+
+    </section>
+
+
+    <section class="case-section">
+
+        <h2>The data</h2>
+
+        <p>
+            Kaggle <em>Sentiment Analysis for Mental Health</em>
+            (Suchintika Sarkar), loaded in the notebook from a public
+            Hugging Face mirror. Two columns matter:
+            <strong>statement</strong> for the text and
+            <strong>status</strong> for the label.
+        </p>
+
+        <p>
+            After dropping missing values and removing duplicate texts the
+            working set is 50,345 statements. The split is 80/20,
+            stratified by label, seed 42: 40,276 for training and 10,069
+            for the test set, which is scored once at the end.
+        </p>
+
+    </section>
+
+
+    <section class="case-section">
+
+        <h2>The pipeline</h2>
+
+        <ol>
+            <li>Load the data, drop missing values, remove duplicate statements.</li>
+            <li>Two TF-IDF blocks unioned: word 1-2 grams (min_df=2, sublinear TF) and character char_wb 2-5 grams (min_df=3, up to 400k features). The punctuation tokens <code>!</code> and <code>?</code> are kept.</li>
+            <li>LinearSVC candidates: <code>C</code> in {0.1, 0.3, 0.6} times <code>class_weight</code> in {none, balanced}.</li>
+            <li>A 15% validation slice is carved out of the training set only (about 6,000 rows, stratified, seed 1). It picks C=0.3 with no class weighting: validation accuracy 0.8045, macro-F1 0.7661.</li>
+            <li>The model is refit on the full training set and the test set is scored once.</li>
+            <li>The fitted pipeline is saved with joblib and checked to reproduce its own test predictions.</li>
+        </ol>
+
+    </section>
+
+
+    <section class="case-section">
+
+        <h2>Models compared</h2>
+
+        <p>
+            Both rows are the same data, the same split and the same test
+            set. The only difference is how the text is prepared.
+        </p>
+
+        <div class="case-table-wrap">
+
+            <table class="case-table">
+
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>Accuracy</th>
+                        <th>Macro-F1</th>
+                        <th>Weighted F1</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr class="best">
+                        <td>v2: raw text, word + char TF-IDF, LinearSVC C=0.3</td>
+                        <td>0.7952</td>
+                        <td>0.7474</td>
+                        <td>0.7918</td>
+                    </tr>
+                    <tr>
+                        <td>v1 baseline: stop words removed, lemmatized, word TF-IDF, Logistic Regression C=5</td>
+                        <td>0.7426</td>
+                        <td>0.6929</td>
+                        <td>&mdash;</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <section class="case-section">
+
+        <h2>Per class, on the test set</h2>
+
+        <div class="case-table-wrap">
+
+            <table class="case-table">
+
+                <thead>
+                    <tr>
+                        <th>Class</th>
+                        <th>Precision</th>
+                        <th>Recall</th>
+                        <th>F1</th>
+                        <th>Support</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Anxiety</td>
+                        <td>0.824</td>
+                        <td>0.820</td>
+                        <td>0.822</td>
+                        <td>717</td>
+                    </tr>
+                    <tr>
+                        <td>Bipolar</td>
+                        <td>0.872</td>
+                        <td>0.780</td>
+                        <td>0.824</td>
+                        <td>500</td>
+                    </tr>
+                    <tr>
+                        <td>Depression</td>
+                        <td>0.745</td>
+                        <td>0.742</td>
+                        <td>0.743</td>
+                        <td>3,012</td>
+                    </tr>
+                    <tr>
+                        <td>Normal</td>
+                        <td>0.888</td>
+                        <td>0.963</td>
+                        <td>0.924</td>
+                        <td>3,080</td>
+                    </tr>
+                    <tr>
+                        <td>Personality disorder</td>
+                        <td>0.774</td>
+                        <td>0.539</td>
+                        <td>0.636</td>
+                        <td>178</td>
+                    </tr>
+                    <tr>
+                        <td>Stress</td>
+                        <td>0.663</td>
+                        <td>0.502</td>
+                        <td>0.571</td>
+                        <td>458</td>
+                    </tr>
+                    <tr>
+                        <td>Suicidal</td>
+                        <td>0.717</td>
+                        <td>0.707</td>
+                        <td>0.712</td>
+                        <td>2,124</td>
+                    </tr>
+                    <tr class="best">
+                        <td>Macro average</td>
+                        <td>0.783</td>
+                        <td>0.722</td>
+                        <td>0.747</td>
+                        <td>10,069</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <section class="case-section">
+
+        <h2>The result</h2>
+
+        <p>
+            The v2 pipeline lands at 0.7952 accuracy and 0.7474 macro-F1,
+            up from 0.7426 and 0.6929 for the baseline, on the same split.
+            That is a 5.3-point accuracy gain and 5.5 points of macro-F1
+            from changing how the text is prepared, not the model family.
+        </p>
+
+        <p>
+            The weakest classes are Stress (F1 0.571) and Personality
+            disorder (0.636). Both are small and overlap with Depression
+            and Anxiety in the source labels, which is exactly where a bag
+            of n-grams runs out of information.
+        </p>
+
+    </section>
+
+
+    <section class="case-section">
+
+        <h2>Why v2 beats v1</h2>
+
+        <p>
+            v1 removed stop words and lemmatized the text before
+            vectorizing. In short emotional statements that strips the
+            words carrying the signal ("not", "never", "can't") and throws
+            away character-level cues that survive misspellings and slang.
+            v2 keeps the raw text and lets character n-grams carry that
+            information.
+        </p>
+
+        <p>
+            The saved pipeline takes raw text at inference time, with no
+            preprocessing step:
+        </p>
+
+        <p>
+            <code>loaded.predict(["i can't sleep and my heart keeps racing, i am so worried"])</code>
+            returns <code>['Anxiety']</code>.
+        </p>
+
+    </section>
+
+
+    <section class="case-section">
+
+        <h2>What I took from it</h2>
+
+        <ul>
+            <li>With short informal text, character n-grams did more for the score than any model change. Cleaning the text was the thing costing accuracy.</li>
+            <li>Carving the validation slice out of the training set keeps the test set honest: it is touched once, at the end.</li>
+            <li>Macro-F1, not accuracy, tells you that the two smallest classes are the ones failing.</li>
+            <li>Every number here comes from my own run, not from a tutorial.</li>
+        </ul>
+
+    </section>
+
+
+    <section class="case-section">
+
+        <h2>Limits</h2>
+
+        <ul>
+            <li>Educational project, not a clinical tool. The labels come from a public dataset of unverified origin and the classes are broad.</li>
+            <li>A single split gives one estimate of performance; cross-validation would show how stable it is.</li>
+            <li>No transformer baseline. At this data size a fine-tuned model would likely beat TF-IDF with a linear SVM, and that is the obvious next step.</li>
+        </ul>
+
+    </section>
+
+
+    <section class="case-section" id="demo">
+
+        <h2>The demo</h2>
+
+        <p>
+            A short walkthrough of the pipeline: loading the data, the two
+            TF-IDF blocks, the validation search, and the final test
+            scores.
+        </p>
+
+        <div class="case-video">
+            <video controls playsinline preload="metadata" poster="images/nlp-project.webp">
+                <source src="videos/nlp-demo.mp4" type="video/mp4">
+                Your browser does not support video playback.
+            </video>
+        </div>
+
+    </section>
+
+
+    <section class="case-section">
+
+        <h2>Links</h2>
+
+        <div class="case-links">
+
+            <a
+                class="primary-btn"
+                href="https://github.com/Abdulrahmansayed1/nlp-mental-health-classification"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <i class="fa-brands fa-github"></i>
+                Repository
+            </a>
+
+            <a
+                class="secondary-btn"
+                href="https://www.kaggle.com/datasets/suchintikasarkar/sentiment-analysis-for-mental-health"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <i class="fa-solid fa-database"></i>
+                Dataset
+            </a>
+
+            <a class="secondary-btn" href="index.html#projects">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to projects
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <p>
+            Designed &amp; Built by
+            <span>Abdulrahman Sayed</span>
+        </p>
+
+
+        <div class="footer-social">
+
+            <a
+                href="https://github.com/Abdulrahmansayed1"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <i class="fa-brands fa-github"></i>
+            </a>
+
+
+            <a href="mailto:abdelrahmansayed01120824518@gmail.com">
+                <i class="fa-solid fa-envelope"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- JavaScript -->
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
