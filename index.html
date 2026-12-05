@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
 
@@ -12,10 +12,22 @@
 
     <meta
         name="description"
-        content="Abdulrahman Sayed - Data Scientist & AI Enthusiast"
+        content="Abdulrahman Sayed - AI and Machine Learning student building end-to-end data projects"
     >
 
-    <title>Abdulrahman Sayed | Data Scientist</title>
+    <title>Abdulrahman Sayed | AI &amp; ML Student</title>
+
+    <!-- Theme (applied before paint so there is no flash) -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                if (saved === 'light' || saved === 'dark') {
+                    document.documentElement.setAttribute('data-theme', saved);
+                }
+            } catch (error) {}
+        })();
+    </script>
 
     <!-- Font Awesome -->
     <link
@@ -73,6 +85,29 @@
         </li>
 
     </ul>
+
+
+    <div class="nav-actions">
+
+        <a
+            class="nav-cta"
+            href="mailto:abdelrahmansayed01120824518@gmail.com?subject=Opportunity%20for%20Abdulrahman%20Sayed"
+        >
+            <span class="dot" aria-hidden="true"></span>
+            Open to work
+        </a>
+
+        <button
+            class="theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Switch to light mode"
+            aria-pressed="false"
+        >
+            <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+
+    </div>
 
 
     <!-- Mobile Menu Button -->
@@ -138,17 +173,16 @@
 
 
             <h2>
-                Data Scientist
-                <span>&</span>
-                AI Enthusiast
+                AI <span>/</span> ML Student
             </h2>
 
 
             <p class="hero-description">
 
-                I transform data into meaningful insights
-                and build intelligent solutions using
-                Python, SQL and Machine Learning.
+                I build machine learning models end to end.
+                My fraud detection pipeline reaches a PR-AUC
+                of 0.816 on data where only 0.17% of
+                transactions are fraudulent.
 
             </p>
 
@@ -233,6 +267,37 @@
 
 </section>
 
+
+
+<!-- ================= STATS ================= -->
+
+<section class="stats-strip" aria-label="Key numbers">
+
+    <div class="stats-grid">
+
+        <div class="stat">
+            <strong>4</strong>
+            <span>Projects built end to end</span>
+        </div>
+
+        <div class="stat">
+            <strong>3</strong>
+            <span>Training certificates</span>
+        </div>
+
+        <div class="stat">
+            <strong>0.816</strong>
+            <span>PR-AUC, fraud detection</span>
+        </div>
+
+        <div class="stat">
+            <strong>0.920</strong>
+            <span>R&sup2;, load forecasting</span>
+        </div>
+
+    </div>
+
+</section>
 
 
 <!-- ================= ABOUT ================= -->
@@ -620,15 +685,32 @@
                 </h3>
 
 
-                <p>
+                <div class="par">
 
-                    A Machine Learning project designed
-                    to detect fraudulent credit card
-                    transactions using data preprocessing,
-                    feature engineering and classification
-                    techniques.
+                    <p>
+                        <span class="par-label">Problem</span>
+                        0.17% of 284,807 transactions are
+                        fraudulent, so a model that says
+                        "legitimate" every time still scores
+                        99.8% accuracy.
+                    </p>
 
-                              </p>
+                    <p>
+                        <span class="par-label">Approach</span>
+                        Deduplication, scaled Amount and Time,
+                        a stratified 80/20 split and SMOTE on the
+                        training set only, then 8 models compared
+                        on PR-AUC, F1 and recall.
+                    </p>
+
+                    <p>
+                        <span class="par-label">Result</span>
+                        Tuned Random Forest: PR-AUC 0.816, F1 0.772,
+                        recall 0.821, catching 82.1% of fraud at
+                        72.9% precision.
+                    </p>
+
+                </div>
 
                 <div class="project-tech">
 
@@ -652,6 +734,15 @@
                         <i class="fa-brands fa-github"></i>
 
                         GitHub
+
+                    </a>
+
+
+                    <a href="fraud-case-study.html" class="case-link">
+
+                        Case Study
+
+                        <i class="fa-solid fa-file-lines"></i>
 
                     </a>
 
@@ -742,14 +833,30 @@
                 </h3>
 
 
-                <p>
+                <div class="par">
 
-                    Weekly sales forecasting across 45
-                    Walmart stores. Exploratory analysis,
-                    holiday effects, then SARIMA, Prophet
-                    and XGBoost compared on a held-out year.
+                    <p>
+                        <span class="par-label">Problem</span>
+                        Forecast weekly sales for 45 stores, where
+                        holiday weeks behave differently from the
+                        rest of the year.
+                    </p>
 
-                </p>
+                    <p>
+                        <span class="par-label">Approach</span>
+                        6,435 weekly records with lag and rolling
+                        features, then SARIMA, Prophet and XGBoost
+                        compared, with RandomizedSearchCV tuning
+                        for XGBoost.
+                    </p>
+
+                    <p>
+                        <span class="par-label">Result</span>
+                        Tuned XGBoost across all stores: 4.52% MAPE
+                        and $45,150 MAE on the 2012 test year.
+                    </p>
+
+                </div>
 
 
                 <div class="project-tech">
@@ -867,14 +974,31 @@
                 </h3>
 
 
-                <p>
+                <div class="par">
 
-                    Text classification of short statements into
-                    seven mental-health categories with TF-IDF and
-                    a linear SVM. 79.5% accuracy and 0.747 macro-F1
-                    on a 10,069-statement held-out test set.
+                    <p>
+                        <span class="par-label">Problem</span>
+                        Sort short free-text statements into seven
+                        mental-health categories, where the wording
+                        is casual and often misspelled.
+                    </p>
 
-                </p>
+                    <p>
+                        <span class="par-label">Approach</span>
+                        TF-IDF over word 1-2 grams and character
+                        2-5 grams, then a linear SVM, with the
+                        setting chosen on a slice carved out of the
+                        training set only.
+                    </p>
+
+                    <p>
+                        <span class="par-label">Result</span>
+                        79.5% accuracy and 0.747 macro-F1 on 10,069
+                        held-out statements, up from 74.3% and 0.693
+                        for the baseline.
+                    </p>
+
+                </div>
 
 
                 <div class="project-tech">
@@ -991,15 +1115,31 @@
                 </h3>
 
 
-                <p>
+                <div class="par">
 
-                    Next-hour electricity consumption forecasting
-                    from UCI meter data with lag and rolling
-                    features. Random Forest is best of four models
-                    (RMSE 7.41, R² 0.920); the chart shows the
-                    LightGBM fit for one meter.
+                    <p>
+                        <span class="par-label">Problem</span>
+                        Predict next-hour electricity consumption
+                        from meter history without letting any future
+                        reading into the features.
+                    </p>
 
-                </p>
+                    <p>
+                        <span class="par-label">Approach</span>
+                        Lag and rolling features on a chronological
+                        70/15/15 split, with Ridge, Random Forest and
+                        LightGBM benchmarked against two naive
+                        baselines.
+                    </p>
+
+                    <p>
+                        <span class="par-label">Result</span>
+                        Random Forest: RMSE 7.41, MAE 3.58 and
+                        R&sup2; 0.920, against RMSE 13.83 for the same
+                        hour yesterday.
+                    </p>
+
+                </div>
 
 
                 <div class="project-tech">
@@ -1413,4 +1553,3 @@
 </body>
 
 </html>
-
