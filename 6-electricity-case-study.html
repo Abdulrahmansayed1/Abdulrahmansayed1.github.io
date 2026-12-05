@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta name="description" content="Case study: next-hour electricity load forecasting with lag and rolling features, Random Forest and LightGBM beating two naive baselines, RMSE 7.41 and R-squared 0.920 on the held-out test period.">
+
+    <title>Electricity Load Forecasting | Case Study</title>
+
+    <!-- Theme (applied before paint so there is no flash) -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                if (saved === 'light' || saved === 'dark') {
+                    document.documentElement.setAttribute('data-theme', saved);
+                }
+            } catch (error) {}
+        })();
+    </script>
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- CSS -->
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <!-- Theme, components and case study styles -->
+    <link
+        rel="stylesheet"
+        href="theme.css"
+    >
+
+
+    <!-- Social preview (WhatsApp, LinkedIn, X) -->
+    <meta name="theme-color" content="#06111c">
+    <meta name="author" content="Abdulrahman Sayed">
+
+    <link rel="canonical" href="https://abdulrahmansayed1.github.io/electricity-case-study.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Abdulrahman Sayed">
+    <meta property="og:title" content="Electricity Load Forecasting | Case Study">
+    <meta property="og:description" content="Case study: next-hour electricity load forecasting with lag and rolling features, Random Forest and LightGBM beating two naive baselines, RMSE 7.41 and R-squared 0.920 on the held-out test period.">
+    <meta property="og:url" content="https://abdulrahmansayed1.github.io/electricity-case-study.html">
+    <meta property="og:image" content="https://abdulrahmansayed1.github.io/images/og-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Abdulrahman Sayed, AI and machine learning student">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Electricity Load Forecasting | Case Study">
+    <meta name="twitter:description" content="Case study: next-hour electricity load forecasting with lag and rolling features, Random Forest and LightGBM beating two naive baselines, RMSE 7.41 and R-squared 0.920 on the held-out test period.">
+    <meta name="twitter:image" content="https://abdulrahmansayed1.github.io/images/og-preview.jpg">
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <a href="index.html" class="logo">
+        AS<span>.</span>
+    </a>
+
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="index.html">Home</a>
+        </li>
+
+        <li>
+            <a href="index.html#about">About</a>
+        </li>
+
+        <li>
+            <a href="index.html#projects">Projects</a>
+        </li>
+
+        <li>
+            <a href="index.html#certifications">Certifications</a>
+        </li>
+
+        <li>
+            <a href="index.html#contact">Contact</a>
+        </li>
+
+    </ul>
+
+
+    <div class="nav-actions">
+
+        <a
+            class="nav-cta"
+            href="mailto:abdelrahmansayed01120824518@gmail.com?subject=Opportunity%20for%20Abdulrahman%20Sayed"
+        >
+            <span class="dot" aria-hidden="true"></span>
+            Open to work
+        </a>
+
+        <button
+            class="theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Switch to light mode"
+            aria-pressed="false"
+        >
+            <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+
+    </div>
+
+
+    <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+    >
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+</nav>
+
+
+<main class="case-main">
+    <header class="case-hero">
+
+        <a class="case-back" href="index.html#projects">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            All projects
+        </a>
+
+        <p class="case-kicker">
+            Case study &middot; Time series &middot; Forecasting
+        </p>
+
+        <h1>
+            Electricity Load Forecasting
+        </h1>
+
+        <p class="case-lede">
+            Next-hour electricity consumption forecasting on the UCI
+            <em>ElectricityLoadDiagrams20112014</em> dataset, using lag and
+            rolling features with Ridge, Random Forest and LightGBM,
+            benchmarked against two naive baselines. Best result on the
+            held-out test period: Random Forest, RMSE 7.41 and R&sup2; 0.920.
+        </p>
+
+
+        <div class="case-metrics">
+
+            <div>
+                <strong>7.41</strong>
+                <span>RMSE, held-out test</span>
+            </div>
+
+            <div>
+                <strong>3.58</strong>
+                <span>MAE</span>
+            </div>
+
+            <div>
+                <strong>0.920</strong>
+                <span>R&sup2;</span>
+            </div>
+
+            <div>
+                <strong>26,305</strong>
+                <span>Hourly points per meter</span>
+            </div>
+
+        </div>
+
+
+        <div class="case-actions">
+
+            <a
+                class="primary-btn"
+                href="https://github.com/Abdulrahmansayed1/electricity-load-forecasting"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <i class="fa-brands fa-github"></i>
+                Code on GitHub
+            </a>
+
+            <a class="secondary-btn" href="#demo">
+                <i class="fa-solid fa-play"></i>
+                Watch the demo
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <section class="case-section">
+
+        <h2>The problem</h2>
+
+        <p>
+            Predict how much electricity a meter will draw in the next
+            hour. It sounds simple until you see how strong the simple
+            answer is: "the same hour yesterday" is a real baseline for
+            load data, because it already carries the daily cycle.
+        </p>
+
+        <p>
+            The second half of the problem is leakage. Any feature built
+            from a reading at or after the hour being predicted makes the
+            score look better and the model useless, so every feature here
+            uses only information available before that hour.
+        </p>
+
+    </section>
+
+
+    <section class="case-section">
+
+        <h2>The data</h2>
+
+        <p>
+            UCI Machine Learning Repository,
+            <em>ElectricityLoadDiagrams20112014</em> (Trindade): 15-minute
+            readings, 140,256 rows, meters MT_001, MT_002 and MT_003,
+            from 2011-01-01 to 2015-01-01.
+        </p>
+
+        <p>
+            Each hour's four 15-minute readings are summed into one hourly
+            value. The meters read exactly zero before installation, so
+            each series is trimmed to its first non-zero reading: 26,305
+            hourly points per meter, from 2012-01-01.
+        </p>
+
+    </section>
+
+
+    <section class="case-section">
+
+        <h2>The features</h2>
+
+        <ul>
+            <li>Lags of the same meter: 1, 2, 3, 24, 48 and 168 hours.</li>
+            <li>Rolling mean and standard deviation of the previous 24 hours, shifted by 1 so the current hour is not included.</li>
+            <li>Calendar: hour of day, day of week, month, weekend flag.</li>
+        </ul>
+
+        <p>
+            The target is consumption in hour <em>t</em>. No future reading
+            appears in the features, and there is no fit-on-all-data step.
+        </p>
+
+    </section>
+
+
+    <section class="case-section">
+
+        <h2>The split</h2>
+
+        <p>
+            One chronological split, 70% / 15% / 15%, no shuffling.
+            Hyperparameters are chosen on validation only, and the test
+            period is scored once, at the end, after refitting on train
+            plus validation.
+        </p>
+
+        <div class="case-table-wrap">
+
+            <table class="case-table">
+
+                <thead>
+                    <tr>
+                        <th>Split</th>
+                        <th>Period</th>
+                        <th>Rows</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Train</td>
+                        <td>2012-01-08 to 2014-02-08</td>
+                        <td>18,295</td>
+                    </tr>
+                    <tr>
+                        <td>Validation</td>
+                        <td>2014-02-08 to 2014-07-21</td>
+                        <td>3,921</td>
+                    </tr>
+                    <tr>
+                        <td>Test</td>
+                        <td>2014-07-21 to 2015-01-01</td>
+                        <td>3,921</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <section class="case-section">
+
+        <h2>Models compared, meter MT_001</h2>
+
+        <p>
+            Every row is a real run on the held-out test period. The two
+            naive rows are the benchmarks the models have to beat.
+        </p>
+
+        <div class="case-table-wrap">
+
+            <table class="case-table">
+
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>RMSE</th>
+                        <th>MAE</th>
+                        <th>R&sup2;</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Naive: same hour yesterday</td>
+                        <td>13.831</td>
+                        <td>5.795</td>
+                        <td>0.720</td>
+                    </tr>
+                    <tr>
+                        <td>Naive: same hour last week</td>
+                        <td>19.636</td>
+                        <td>9.064</td>
+                        <td>0.436</td>
+                    </tr>
+                    <tr>
+                        <td>Ridge</td>
+                        <td>8.393</td>
+                        <td>4.164</td>
+                        <td>0.897</td>
+                    </tr>
+                    <tr class="best">
+                        <td>Random Forest</td>
+                        <td>7.412</td>
+                        <td>3.578</td>
+                        <td>0.920</td>
+                    </tr>
+                    <tr>
+                        <td>LightGBM (tuned)</td>
+                        <td>7.494</td>
+                        <td>3.633</td>
+                        <td>0.918</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <section class="case-section">
+
+        <h2>The result</h2>
+
+        <p>
+            Random Forest wins on the test period with RMSE 7.412, MAE
+            3.578 and R&sup2; 0.920, against RMSE 13.831 for the same hour
+            yesterday. It cuts the error almost in half compared with the
+            baseline that already knows the daily cycle.
+        </p>
+
+        <p>
+            LightGBM was ahead on validation (RMSE 8.438 against 8.750)
+            and lands 0.01 R&sup2; behind on test. That swap is what a
+            single split produces, and it is worth saying out loud instead
+            of reporting only the winner.
+        </p>
+
+    </section>
+
+
+    <section class="case-section">
+
+        <h2>Two more meters</h2>
+
+        <p>
+            Same features and pipeline, LightGBM with the
+            hyperparameters tuned on MT_001, refit on train plus validation:
+        </p>
+
+        <div class="case-table-wrap">
+
+            <table class="case-table">
+
+                <thead>
+                    <tr>
+                        <th>Meter</th>
+                        <th>Model</th>
+                        <th>RMSE</th>
+                        <th>MAE</th>
+                        <th>R&sup2;</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>MT_002</td>
+                        <td>LightGBM</td>
+                        <td>5.658</td>
+                        <td>3.464</td>
+                        <td>0.944</td>
+                    </tr>
+                    <tr>
+                        <td>MT_002</td>
+                        <td>Naive: last week</td>
+                        <td>12.242</td>
+                        <td>6.502</td>
+                        <td>0.736</td>
+                    </tr>
+                    <tr>
+                        <td>MT_003</td>
+                        <td>LightGBM</td>
+                        <td>0.322</td>
+                        <td>0.154</td>
+                        <td>0.935</td>
+                    </tr>
+                    <tr>
+                        <td>MT_003</td>
+                        <td>Naive: last week</td>
+                        <td>0.538</td>
+                        <td>0.042</td>
+                        <td>0.819</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <section class="case-section">
+
+        <h2>What I took from it</h2>
+
+        <ul>
+            <li>The lag and rolling features carry most of the signal: every model beats both naive baselines, and the two tree ensembles land within 0.01 R&sup2; of each other.</li>
+            <li>Shifting the rolling window by one hour is the difference between an honest score and a leaked one.</li>
+            <li>One chronological split gives one estimate. Rolling-origin evaluation over several time-ordered folds would show stability.</li>
+            <li>Every number here comes from my own run, not from a tutorial.</li>
+        </ul>
+
+    </section>
+
+
+    <section class="case-section">
+
+        <h2>Limits</h2>
+
+        <ul>
+            <li>One-step-ahead (next hour) forecasts only. A day-ahead forecast is harder and needs different lag features.</li>
+            <li>No weather, holiday or tariff data. Adding temperature is the obvious next step for load.</li>
+            <li>Hyperparameters were tuned on MT_001 and reused unchanged on the other two meters.</li>
+        </ul>
+
+    </section>
+
+
+    <section class="case-section" id="demo">
+
+        <h2>The demo</h2>
+
+        <p>
+            A short walkthrough of the pipeline: the UCI data, the hourly
+            resampling, the feature build, the chronological split and the
+            final test scores.
+        </p>
+
+        <div class="case-video">
+            <video controls playsinline preload="metadata" poster="images/electricity-project.webp">
+                <source src="videos/electricity-demo.mp4" type="video/mp4">
+                Your browser does not support video playback.
+            </video>
+        </div>
+
+    </section>
+
+
+    <section class="case-section">
+
+        <h2>Links</h2>
+
+        <div class="case-links">
+
+            <a
+                class="primary-btn"
+                href="https://github.com/Abdulrahmansayed1/electricity-load-forecasting"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <i class="fa-brands fa-github"></i>
+                Repository
+            </a>
+
+            <a
+                class="secondary-btn"
+                href="https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <i class="fa-solid fa-database"></i>
+                Dataset
+            </a>
+
+            <a class="secondary-btn" href="index.html#projects">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to projects
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <p>
+            Designed &amp; Built by
+            <span>Abdulrahman Sayed</span>
+        </p>
+
+
+        <div class="footer-social">
+
+            <a
+                href="https://github.com/Abdulrahmansayed1"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <i class="fa-brands fa-github"></i>
+            </a>
+
+
+            <a href="mailto:abdelrahmansayed01120824518@gmail.com">
+                <i class="fa-solid fa-envelope"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- JavaScript -->
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
