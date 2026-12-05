@@ -227,3 +227,56 @@ document.addEventListener("keydown", (event) => {
         closeCertificate();
     }
 });
+
+
+/* =========================================================
+   THEME TOGGLE (dark / light)
+========================================================= */
+(function () {
+
+    const root = document.documentElement;
+    const toggle = document.getElementById("themeToggle");
+
+    if (!toggle) return;
+
+    const icon = toggle.querySelector("i");
+
+    const applyTheme = (theme) => {
+
+        root.setAttribute("data-theme", theme);
+
+        toggle.setAttribute(
+            "aria-pressed",
+            theme === "light" ? "true" : "false"
+        );
+
+        toggle.setAttribute(
+            "aria-label",
+            theme === "light" ? "Switch to dark mode" : "Switch to light mode"
+        );
+
+        if (icon) {
+            icon.className = theme === "light"
+                ? "fa-solid fa-sun"
+                : "fa-solid fa-moon";
+        }
+    };
+
+    applyTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark");
+
+    toggle.addEventListener("click", () => {
+
+        const next = root.getAttribute("data-theme") === "light"
+            ? "dark"
+            : "light";
+
+        applyTheme(next);
+
+        try {
+            localStorage.setItem("theme", next);
+        } catch (error) {
+            /* storage unavailable, theme still applies for this page */
+        }
+    });
+
+})();
