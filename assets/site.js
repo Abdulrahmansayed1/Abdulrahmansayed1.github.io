@@ -8,6 +8,7 @@
 
   var root = document.documentElement;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(pointer: fine)').matches || (navigator.maxTouchPoints || 0) === 0;
 
   function heroIn() {
     var hero = document.querySelector('.hero');
@@ -389,6 +390,7 @@
 
     document.querySelectorAll('[data-cert-image]').forEach(function (trigger) {
       trigger.addEventListener('click', function () {
+        if (document.documentElement.classList.contains('flip-certs')) return;
         if (!certModal || !certImage) return;
         var src = trigger.getAttribute('data-cert-image');
         certImage.src = src;
@@ -483,16 +485,25 @@
       return fmt(c.target, c.dec, c.pre, c.suf, c.group);
     }
 
+    /* scramble: the digits churn for a moment, then lock onto the real value */
     function count(el) {
       var c = settings(el);
       var t0 = 0;
+      var last = 0;
+      var DUR = 780;
       function step(now) {
         if (!t0) t0 = now;
-        var t = Math.min(1, (now - t0) / 950);
-        var e = 1 - Math.pow(1 - t, 3);
-        el.textContent = fmt(c.target * e, c.dec, c.pre, c.suf, c.group);
-        if (t < 1) requestAnimationFrame(step);
-        else el.textContent = fmt(c.target, c.dec, c.pre, c.suf, c.group);
+        var t = (now - t0) / DUR;
+        if (t < 1) {
+          if (now - last > 55) {
+            last = now;
+            var j = c.target * (0.45 + Math.random() * 1.05);
+            el.textContent = fmt(j, c.dec, c.pre, c.suf, c.group);
+          }
+          requestAnimationFrame(step);
+        } else {
+          el.textContent = final(el);
+        }
       }
       requestAnimationFrame(step);
     }
@@ -800,6 +811,325 @@
         box = null;
         el.style.translate = '';
       });
+    });
+  })();
+
+  /* ---------------------------------------------------------------------
+     12b. The footer wordmark is the last thing on the page, so the usual
+          reveal margin never reaches it. Give it its own trigger.
+     --------------------------------------------------------------------- */
+  (function footerMark() {
+    var mark = document.querySelector('.site-foot__mark');
+    if (!mark) return;
+    if (reduceMotion) {
+      mark.classList.add('is-in');
+      return;
+    }
+    function check() {
+      var r = mark.getBoundingClientRect();
+      if (r.top < window.innerHeight - 30) {
+        mark.classList.add('is-in');
+        window.removeEventListener('scroll', check);
+        window.removeEventListener('resize', check);
+      }
+    }
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    check();
+  })();
+
+  /* ---------------------------------------------------------------------
+     13. Hero dot grid: a field of dots that light up around the pointer.
+         Canvas on fine pointers only; touch gets a static CSS dot pattern.
+     --------------------------------------------------------------------- */
+  (function heroDots() {
+    var hero = document.querySelector('.hero');
+    if (!hero) return;
+
+    var layer = document.createElement('div');
+    layer.className = 'hero__dots';
+    hero.insertBefore(layer, hero.firstChild);
+    if (reduceMotion || !finePointer) return;
+
+    var cv = document.createElement('canvas');
+    layer.appendChild(cv);
+
+    var ctx = cv.getContext('2d');
+    var W = 0, H = 0, dpr = 1, gap = 26;
+    var mx = -9999, my = -9999;
+    var raf = 0;
+
+    function size() {
+      var r = hero.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = Math.max(1, Math.round(r.width));
+      H = Math.max(1, Math.round(r.height));
+      cv.width = Math.round(W * dpr);
+      cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
+    }
+
+    function ink() {
+      var v = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim();
+      return v || '#131110';
+    }
+
+    function draw() {
+      raf = 0;
+      ctx.clearRect(0, 0, W, H);
+      var color = ink();
+      var R = 130;
+      for (var y = gap; y < H; y += gap) {
+        for (var x = gap; x < W; x += gap) {
+          var d = Math.hypot(x - mx, y - my);
+          var lit = d < R ? 1 - d / R : 0;
+          var a = 0.12 + lit * lit * 0.7;
+          var s = 1.6 + lit * 1.8;
+          ctx.globalAlpha = a;
+          ctx.fillStyle = color;
+          ctx.fillRect(x - s / 2, y - s / 2, s, s);
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function wake() { if (!raf) raf = requestAnimationFrame(draw); }
+
+    hero.addEventListener('pointermove', function (ev) {
+      var r = hero.getBoundingClientRect();
+      mx = ev.clientX - r.left;
+      my = ev.clientY - r.top;
+      wake();
+    }, { passive: true });
+    hero.addEventListener('pointerleave', function () {
+      mx = -9999; my = -9999; wake();
+    });
+    window.addEventListener('resize', size);
+    size();
+  })();
+
+  /* ---------------------------------------------------------------------
+     14. The name types itself in on load.
+     --------------------------------------------------------------------- */
+  (function typing() {
+    var words = [].slice.call(document.querySelectorAll('.hero__word'));
+    if (!words.length || reduceMotion) return;
+
+    var all = [];
+    words.forEach(function (w) {
+      var text = w.textContent.trim();
+      var caret = document.createElement('span');
+      caret.className = 'caret';
+      caret.setAttribute('aria-hidden', 'true');
+      w.setAttribute('aria-label', text);
+      w.textContent = '';
+      var chars = text.split('').map(function (c) {
+        var sp = document.createElement('span');
+        sp.className = 'ch';
+        sp.textContent = c;
+        w.appendChild(sp);
+        all.push(sp);
+        return sp;
+      });
+      if (chars.length) chars[chars.length - 1].parentNode.appendChild(caret);
+    });
+
+    var carets = [].slice.call(document.querySelectorAll('.hero__word .caret'));
+    var i = 0;
+    function next() {
+      if (i >= all.length) {
+        carets.forEach(function (c) { c.classList.remove('is-on'); });
+        return;
+      }
+      all[i].classList.add('is-on');
+      i++;
+      window.setTimeout(next, 46);
+    }
+    window.setTimeout(function () {
+      carets.forEach(function (c) { c.classList.add('is-on'); });
+      next();
+    }, 120);
+  })();
+
+  /* ---------------------------------------------------------------------
+     15. Cards tilt toward the pointer.
+     --------------------------------------------------------------------- */
+  (function tilt() {
+    if (reduceMotion || !finePointer) return;
+    [].slice.call(document.querySelectorAll('.card')).forEach(function (card) {
+      var box = null, queued = false, rx = 0, ry = 0;
+      card.addEventListener('pointerenter', function () {
+        box = card.getBoundingClientRect();
+        card.classList.add('is-tilting');
+      });
+      card.addEventListener('pointermove', function (ev) {
+        if (!box) box = card.getBoundingClientRect();
+        var px = (ev.clientX - box.left) / box.width - 0.5;
+        var py = (ev.clientY - box.top) / box.height - 0.5;
+        rx = (-py * 3.2).toFixed(2);
+        ry = (px * 3.6).toFixed(2);
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(function () {
+          queued = false;
+          card.style.setProperty('--tx', rx + 'deg');
+          card.style.setProperty('--ty', ry + 'deg');
+        });
+      }, { passive: true });
+      card.addEventListener('pointerleave', function () {
+        box = null;
+        card.classList.remove('is-tilting');
+        card.style.setProperty('--tx', '0deg');
+        card.style.setProperty('--ty', '0deg');
+      });
+    });
+  })();
+
+  /* ---------------------------------------------------------------------
+     16. Results draw themselves: each row's bar grows, then its dots land.
+     --------------------------------------------------------------------- */
+  (function resultsDraw() {
+    var box = document.getElementById('compare');
+    if (!box || reduceMotion || !('IntersectionObserver' in window)) return;
+
+    [].slice.call(box.querySelectorAll('.cmp__row')).forEach(function (row, i) {
+      row.style.setProperty('--i', i);
+    });
+    box.classList.add('is-draw');
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        requestAnimationFrame(function () { box.classList.add('is-drawn'); });
+      });
+    }, { threshold: 0.25 });
+    io.observe(box);
+  })();
+
+  /* ---------------------------------------------------------------------
+     17. Certificates flip to show the certificate itself.
+     --------------------------------------------------------------------- */
+  (function certFlip() {
+    var certs = [].slice.call(document.querySelectorAll('.cert'));
+    if (!certs.length) return;
+
+    certs.forEach(function (cert) {
+      var img = cert.querySelector('[data-cert-image]');
+      if (!img) return;
+      var src = img.getAttribute('data-cert-image');
+      var title = img.getAttribute('data-cert-title') || 'Certificate';
+
+      var inner = document.createElement('div');
+      inner.className = 'cert__inner';
+      var front = document.createElement('div');
+      front.className = 'cert__face cert__face--front';
+      while (cert.firstChild) front.appendChild(cert.firstChild);
+
+      var back = document.createElement('div');
+      back.className = 'cert__face cert__face--back';
+      var el = document.createElement('img');
+      el.src = src;
+      el.alt = title;
+      el.loading = 'lazy';
+      back.appendChild(el);
+
+      inner.appendChild(front);
+      inner.appendChild(back);
+      cert.appendChild(inner);
+      cert.classList.add('is-flip');
+
+      var trigger = cert.querySelector('[data-cert-image]');
+      if (trigger) {
+        trigger.setAttribute('aria-pressed', 'false');
+        trigger.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          var on = cert.classList.toggle('is-flipped');
+          trigger.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+    });
+    document.documentElement.classList.add('flip-certs');
+  })();
+
+  /* ---------------------------------------------------------------------
+     18. Icons draw themselves in as they arrive.
+     --------------------------------------------------------------------- */
+  (function iconDraw() {
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+    var icons = [].slice.call(document.querySelectorAll('a svg, button svg')).filter(function (svg) {
+      return svg.querySelector('use');
+    });
+    if (!icons.length) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        io.unobserve(el);
+        el.classList.add('is-in');
+      });
+    }, { threshold: 0.6 });
+    icons.forEach(function (svg, i) {
+      svg.classList.add('icon-draw');
+      svg.style.transitionDelay = Math.min(i, 8) * 45 + 'ms';
+      io.observe(svg);
+    });
+  })();
+
+  /* ---------------------------------------------------------------------
+     19. Grain layer and 20. custom cursor.
+     --------------------------------------------------------------------- */
+  (function grain() {
+    var g = document.createElement('div');
+    g.className = 'grain';
+    g.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(g);
+  })();
+
+  (function cursorRing() {
+    if (reduceMotion || !finePointer) return;
+    var ring = document.createElement('div');
+    ring.className = 'cursor-ring';
+    ring.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(ring);
+
+    var tx = -100, ty = -100, cx = -100, cy = -100, raf = 0, on = false;
+
+    function loop() {
+      cx += (tx - cx) * 0.22;
+      cy += (ty - cy) * 0.22;
+      ring.style.translate = cx.toFixed(1) + 'px ' + cy.toFixed(1) + 'px';
+      if (Math.abs(tx - cx) > 0.3 || Math.abs(ty - cy) > 0.3) {
+        raf = requestAnimationFrame(loop);
+      } else {
+        raf = 0;
+      }
+    }
+
+    document.addEventListener('pointermove', function (ev) {
+      tx = ev.clientX;
+      ty = ev.clientY;
+      if (!on) {
+        on = true;
+        document.documentElement.classList.add('has-cursor');
+        ring.classList.add('is-on');
+        cx = tx; cy = ty;
+      }
+      if (!raf) raf = requestAnimationFrame(loop);
+    }, { passive: true });
+
+    document.addEventListener('pointerover', function (ev) {
+      var t = ev.target;
+      var big = t.closest && t.closest('a, button, .card');
+      ring.classList.toggle('is-big', !!big);
+    });
+
+    document.addEventListener('pointerleave', function () {
+      ring.classList.remove('is-on');
+      document.documentElement.classList.remove('has-cursor');
+      on = false;
     });
   })();
 
