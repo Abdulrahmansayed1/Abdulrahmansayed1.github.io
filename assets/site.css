@@ -823,3 +823,18 @@ html.has-cursor input, html.has-cursor textarea { cursor: auto; }
 .site-foot__mark { clip-path: inset(0 100% 0 0); transition: clip-path 1.15s var(--ease); }
 .site-foot__mark.is-in { clip-path: inset(0 0 0 0); }
 @media (prefers-reduced-motion: reduce) { .site-foot__mark { clip-path: none; transition: none; } }
+
+/* 19.11 scroll-written prose: each word is tied to scroll progress, so the
+   paragraph writes itself as it comes up and rewinds on the way back.
+   Words keep their own space in the line (opacity only), so nothing reflows. */
+.rw { --p: 1; }
+.rw .w {
+  opacity: clamp(0, calc(var(--p) * (var(--n) + 1.4) - var(--i)), 1);
+  transition: opacity .16s linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rw .w { opacity: 1 !important; transition: none; }
+}
+@media print {
+  .rw .w { opacity: 1 !important; transition: none; }
+}

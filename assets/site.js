@@ -1133,4 +1133,69 @@
     });
   })();
 
+
+  /* 21. scroll-written prose -------------------------------------------------
+     Section intros and About prose write themselves word by word,
+     driven by scroll position (not a timer) so scrolling back rewinds them.
+     Only opacity changes; every word keeps its place in the line. */
+  (function () {
+    if (reduceMotion) return;
+    var SEL = '.section__note, .compare__copy, .certs__note, .about__prose p';
+    var els = [].slice.call(document.querySelectorAll(SEL));
+    if (!els.length) return;
+
+    function wrap(el) {
+      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+      var nodes = [], n, i = 0;
+      while ((n = walker.nextNode())) if (/\S/.test(n.nodeValue)) nodes.push(n);
+      for (var k = 0; k < nodes.length; k++) {
+        var parts = nodes[k].nodeValue.split(/(\s+)/);
+        var frag = document.createDocumentFragment();
+        for (var j = 0; j < parts.length; j++) {
+          var part = parts[j];
+          if (!part) continue;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); continue; }
+          var s = document.createElement('span');
+          s.className = 'w';
+          s.style.setProperty('--i', String(i));
+          s.textContent = part;
+          frag.appendChild(s);
+          i++;
+        }
+        nodes[k].parentNode.replaceChild(frag, nodes[k]);
+      }
+      el.style.setProperty('--n', String(i));
+      el.classList.add('rw');
+      return i;
+    }
+
+    var items = els.map(function (el) { return { el: el, p: -1 }; });
+    items.forEach(function (it) { wrap(it.el); });
+
+    var ticking = false;
+
+    function measure() {
+      ticking = false;
+      var vh = window.innerHeight || 0;
+      var start = vh * 0.95, end = vh * 0.58, span = start - end;
+      for (var k = 0; k < items.length; k++) {
+        var it = items[k], r = it.el.getBoundingClientRect();
+        var denom = r.height + span;
+        var p = denom > 0 ? (start - r.top) / denom : 1;
+        p = p < 0 ? 0 : p > 1 ? 1 : p;
+        if (Math.abs(p - it.p) < 0.002) continue;
+        it.p = p;
+        it.el.style.setProperty('--p', p.toFixed(3));
+      }
+    }
+
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(measure); } }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    window.addEventListener('load', measure);
+    measure();
+    setTimeout(measure, 350);
+  })();
+
 })();
