@@ -639,3 +639,68 @@ body.is-scrolled .topbar__inner { border-color: color-mix(in srgb, var(--ink) 26
 .about__photo { border-radius: 20px; overflow: hidden; background: var(--paper-2); }
 .about__photo img { width: 100%; height: auto; }
 .certs__note { padding-inline: var(--edge); max-width: 1320px; margin: 16px auto 0; font-size: .78rem; color: var(--muted); }
+
+/* =========================================================================
+   18. Motion pass 2: horizontal work, cursor peek, magnetic buttons,
+       circular theme reveal, page transition.
+   Transform / opacity only. Every effect has a reduced-motion and a
+   small-screen answer; nothing here applies under 900px except the peek
+   being absent.
+   ========================================================================= */
+
+/* 18.1 Horizontal work section (desktop only) */
+@media (min-width: 900px) {
+  .work.is-hz .cards-h { position: relative; }
+  .work.is-hz .cards-h__pin {
+    position: sticky; top: 0; height: 100svh;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .work.is-hz .cards {
+    display: flex; flex-wrap: nowrap; align-items: stretch;
+    gap: clamp(16px, 2vw, 26px);
+    max-width: none; margin: 0;
+    padding-inline: var(--edge);
+    will-change: transform;
+  }
+  .work.is-hz .card {
+    flex: 0 0 auto; width: min(78vw, 1080px);
+    align-content: center;
+  }
+  .work.is-hz .card__media { aspect-ratio: 16 / 10; }
+}
+
+/* 18.2 Cursor peek */
+.cursor-peek {
+  position: fixed; left: 0; top: 0; z-index: 60;
+  width: clamp(170px, 15vw, 218px); aspect-ratio: 4 / 3;
+  border-radius: 14px; overflow: hidden; pointer-events: none;
+  opacity: 0; scale: .92; rotate: -3deg;
+  transform: translate3d(-999px, -999px, 0);
+  transition: opacity .28s var(--ease), scale .35s var(--ease);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .55);
+  background: var(--paper-2);
+}
+.cursor-peek img { width: 100%; height: 100%; object-fit: cover; }
+.cursor-peek__cap {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 16px 11px 8px; font-size: .68rem; font-weight: 600; letter-spacing: .01em;
+  color: #f3efe6; background: linear-gradient(to top, rgba(10, 9, 8, .82), rgba(10, 9, 8, 0));
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.cursor-peek.is-on { opacity: 1; scale: 1; }
+
+/* 18.3 Magnetic buttons (uses the translate property so hover transforms survive) */
+.btn, .filters button { will-change: translate; }
+
+/* 18.4 Circular theme reveal */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .work.is-hz .cards { transform: none !important; }
+  .cursor-peek { display: none; }
+  .btn, .filters button { translate: none !important; }
+}

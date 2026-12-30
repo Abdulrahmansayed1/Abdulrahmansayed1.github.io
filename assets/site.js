@@ -156,10 +156,34 @@
 
     apply(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
 
-    toggle.addEventListener('click', function () {
+    function persist(mode) {
+      try { localStorage.setItem('theme', mode); } catch (e) {}
+    }
+
+    toggle.addEventListener('click', function (ev) {
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      apply(next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
+      var box = toggle.getBoundingClientRect();
+      var x = ev.clientX || box.left + box.width / 2;
+      var y = ev.clientY || box.top + box.height / 2;
+      var r = Math.ceil(Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)));
+
+      if (reduceMotion || !document.startViewTransition) {
+        apply(next);
+        persist(next);
+        return;
+      }
+
+      var vt = document.startViewTransition(function () {
+        apply(next);
+        persist(next);
+      });
+
+      vt.ready.then(function () {
+        document.documentElement.animate(
+          { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)'] },
+          { duration: 560, easing: 'cubic-bezier(.76,0,.24,1)', pseudoElement: '::view-transition-new(root)' }
+        );
+      }).catch(function () {});
     });
   })();
 
@@ -261,6 +285,7 @@
           var show = filter === 'all' || card.getAttribute('data-cat') === filter;
           card.hidden = !show;
         });
+        document.dispatchEvent(new Event('hz:measure'));
       });
     });
   })();
@@ -621,6 +646,161 @@
         card.addEventListener('pointerleave', function () { box = null; });
       });
     }
+  })();
+
+  /* ---------------------------------------------------------------------
+     10. Horizontal work section (desktop only). The cards live inside a
+         sticky pin; scroll progress across the section translates the
+         track. Phones keep the plain vertical grid: the pin never applies
+         below 900px, and reduced motion keeps it vertical everywhere.
+     --------------------------------------------------------------------- */
+  (function horizontalWork() {
+    var work = document.querySelector('.work');
+    if (!work) return;
+    var cards = work.querySelector('.cards');
+    if (!cards) return;
+
+    var wrap = document.createElement('div');
+    wrap.className = 'cards-h';
+    var pin = document.createElement('div');
+    pin.className = 'cards-h__pin';
+    cards.parentNode.insertBefore(wrap, cards);
+    wrap.appendChild(pin);
+    pin.appendChild(cards);
+
+    var mq = window.matchMedia('(min-width: 900px)');
+    var dist = 0;
+    var queued = false;
+
+    function on() { return mq.matches && !reduceMotion; }
+
+    function frame() {
+      queued = false;
+      if (!on() || !dist) return;
+      var rect = wrap.getBoundingClientRect();
+      var travel = wrap.offsetHeight - window.innerHeight;
+      var p = travel > 0 ? (-rect.top) / travel : 0;
+      p = p < 0 ? 0 : p > 1 ? 1 : p;
+      cards.style.transform = 'translate3d(' + (-(p * dist)).toFixed(1) + 'px,0,0)';
+    }
+
+    function measure() {
+      if (!on()) {
+        work.classList.remove('is-hz');
+        wrap.style.height = '';
+        cards.style.transform = '';
+        dist = 0;
+        return;
+      }
+      work.classList.add('is-hz');
+      cards.style.transform = '';
+      wrap.style.height = 'auto';
+      dist = Math.max(0, cards.scrollWidth - pin.clientWidth);
+      wrap.style.height = (pin.clientHeight + dist) + 'px';
+      frame();
+    }
+
+    function tick() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(frame);
+    }
+
+    window.addEventListener('scroll', tick, { passive: true });
+    window.addEventListener('resize', measure);
+    window.addEventListener('load', measure);
+    document.addEventListener('hz:measure', measure);
+    measure();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  })();
+
+  /* ---------------------------------------------------------------------
+     11. Cursor peek: hovering a card's text half floats that project's
+         image under the pointer. Desktop pointers only, so it never
+         duplicates the image already sitting inside the card on touch.
+     --------------------------------------------------------------------- */
+  (function cursorPeek() {
+    if (reduceMotion || !window.matchMedia('(min-width: 900px)').matches) return;
+    var bodies = [].slice.call(document.querySelectorAll('.card__body'));
+    if (!bodies.length) return;
+
+    var peek = document.createElement('div');
+    peek.className = 'cursor-peek';
+    var img = document.createElement('img');
+    img.alt = '';
+    var cap = document.createElement('span');
+    cap.className = 'cursor-peek__cap';
+    peek.appendChild(img);
+    peek.appendChild(cap);
+    document.body.appendChild(peek);
+
+    var tx = 0, ty = 0, cx = 0, cy = 0, on = false, raf = 0;
+
+    function loop() {
+      cx += (tx - cx) * 0.16;
+      cy += (ty - cy) * 0.16;
+      peek.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
+      raf = (on || Math.abs(tx - cx) > 0.4 || Math.abs(ty - cy) > 0.4) ? requestAnimationFrame(loop) : 0;
+    }
+
+    function wake() { if (!raf) raf = requestAnimationFrame(loop); }
+
+    bodies.forEach(function (body) {
+      var card = body.closest('.card');
+      var source = card ? card.querySelector('.card__media img') : null;
+      if (!source) return;
+      body.addEventListener('pointerenter', function (ev) {
+        img.src = source.currentSrc || source.src;
+        var title = card.querySelector('.card__title');
+        cap.textContent = title ? title.textContent.trim() : '';
+        tx = cx = ev.clientX + 26;
+        ty = cy = Math.min(ev.clientY + 26, window.innerHeight - 210);
+        on = true;
+        peek.classList.add('is-on');
+        wake();
+      });
+      body.addEventListener('pointermove', function (ev) {
+        tx = ev.clientX + 26;
+        ty = Math.min(ev.clientY + 26, window.innerHeight - 210);
+        wake();
+      }, { passive: true });
+      body.addEventListener('pointerleave', function () {
+        on = false;
+        peek.classList.remove('is-on');
+      });
+    });
+
+    function hide() {
+      on = false;
+      peek.classList.remove('is-on');
+    }
+    document.addEventListener('pointerdown', hide, { passive: true });
+    window.addEventListener('scroll', hide, { passive: true });
+  })();
+
+  /* ---------------------------------------------------------------------
+     12. Magnetic buttons: the button leans a few pixels toward the
+         pointer. Uses the translate property so existing hover transforms
+         are untouched.
+     --------------------------------------------------------------------- */
+  (function magnetic() {
+    if (reduceMotion || !window.matchMedia('(min-width: 900px)').matches) return;
+    [].slice.call(document.querySelectorAll('.btn, .filters button')).forEach(function (el) {
+      var box = null;
+      el.addEventListener('pointerenter', function () { box = el.getBoundingClientRect(); });
+      el.addEventListener('pointermove', function (ev) {
+        if (!box) box = el.getBoundingClientRect();
+        var dx = ev.clientX - (box.left + box.width / 2);
+        var dy = ev.clientY - (box.top + box.height / 2);
+        var x = Math.max(-9, Math.min(9, dx * 0.28));
+        var y = Math.max(-9, Math.min(9, dy * 0.28));
+        el.style.translate = x.toFixed(1) + 'px ' + y.toFixed(1) + 'px';
+      }, { passive: true });
+      el.addEventListener('pointerleave', function () {
+        box = null;
+        el.style.translate = '';
+      });
+    });
   })();
 
 })();
