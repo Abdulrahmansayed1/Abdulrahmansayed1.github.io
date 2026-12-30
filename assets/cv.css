@@ -1,0 +1,117 @@
+/* =========================================================================
+   CV page. Same tokens and type as the portfolio, laid out to read well on
+   a phone and to print as one clean A4 page.
+   ========================================================================= */
+:root {
+  --paper: #f3efe6;
+  --ink: #131110;
+  --muted: #6f6759;
+  --line: rgba(19, 17, 16, .16);
+  --accent: #4d2ae8;
+  --display: 'Archivo', system-ui, sans-serif;
+  --text: 'Inter', system-ui, sans-serif;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--text); font-size: 16px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 800; letter-spacing: -.03em; line-height: 1.02; }
+p, ul { margin: 0; }
+ul { padding-left: 1.05em; }
+li { margin: .18em 0; }
+
+/* top bar (screen only) */
+.cvbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px clamp(16px, 4vw, 40px);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.cvbar a.logo { font-family: var(--display); font-weight: 800; letter-spacing: -.03em; font-size: 1.05rem; }
+.cvbar a.logo span { color: var(--accent); }
+.cvbar__actions { display: flex; gap: 8px; }
+.btn {
+  display: inline-flex; align-items: center; gap: .45em;
+  padding: .62em 1.1em; border-radius: 999px; font-size: .84rem; font-weight: 600;
+  border: 1px solid var(--ink); background: var(--ink); color: var(--paper);
+  transition: transform .25s var(--ease), opacity .25s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn--ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+
+/* sheet */
+.cv {
+  max-width: 860px; margin: 0 auto;
+  padding: clamp(26px, 5vw, 56px) clamp(16px, 4vw, 40px) 80px;
+}
+.cv__head { border-bottom: 2px solid var(--ink); padding-bottom: 16px; }
+.cv__name { font-size: clamp(2rem, 6vw, 2.9rem); letter-spacing: -.04em; }
+.cv__contact {
+  margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 14px;
+  font-size: .84rem; color: var(--muted);
+}
+.cv__contact a { border-bottom: 1px solid var(--line); }
+.cv__contact a:hover { color: var(--ink); border-color: var(--ink); }
+
+.cv section { margin-top: 26px; }
+.cv h2 {
+  font-size: .74rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--muted); font-weight: 700; padding-bottom: 7px;
+  border-bottom: 1px solid var(--line);
+}
+.entry { margin-top: 14px; }
+.entry:first-of-type { margin-top: 12px; }
+.entry__top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.entry__title { font-size: .98rem; font-weight: 700; letter-spacing: -.01em; }
+.entry__org { font-size: .92rem; color: var(--muted); }
+.entry__meta { font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.entry__sub { font-size: .84rem; color: var(--muted); margin-top: 1px; }
+.entry ul { margin-top: 6px; font-size: .9rem; }
+.entry li { color: color-mix(in srgb, var(--ink) 88%, transparent); }
+.skills { display: grid; gap: 7px; margin-top: 12px; font-size: .9rem; }
+.skills b { font-weight: 600; }
+.code-line { margin-top: 14px; font-size: .84rem; color: var(--muted); }
+.code-line a { border-bottom: 1px solid var(--line); }
+
+@media (max-width: 560px) {
+  .entry__top { flex-direction: column; gap: 2px; }
+  .entry__meta { white-space: normal; }
+  .cvbar { padding: 10px 14px; gap: 8px; }
+  .cvbar a.logo { font-size: .95rem; }
+  .btn { padding: .5em .78em; font-size: .76rem; white-space: nowrap; }
+}
+
+/* print: one clean A4 page, no chrome, no colour blocks */
+@page { size: A4; margin: 10mm 12mm; }
+@media print {
+  :root { --paper: #fff; --ink: #000; --muted: #333; --line: rgba(0, 0, 0, .22); }
+  html, body { background: #fff !important; color: #000 !important; }
+  body { font-size: 8.9pt; line-height: 1.32; }
+  .cvbar { display: none !important; }
+  .cv { max-width: none; padding: 0; }
+  .cv__head { padding-bottom: 7px; border-bottom-width: 1.2px; }
+  .cv__name { font-size: 18pt; }
+  .cv__contact { font-size: 8.4pt; margin-top: 4px; gap: 3px 10px; }
+  .cv__contact a { border-bottom: 0; }
+  .cv section { margin-top: 7pt; break-inside: auto; }
+  .cv h2 { font-size: 7.4pt; letter-spacing: .16em; padding-bottom: 3px; margin-bottom: 0; }
+  .entry { margin-top: 4pt; break-inside: avoid; }
+  .entry__title { font-size: 9.6pt; }
+  .entry__org { font-size: 9pt; }
+  .entry__meta { font-size: 8pt; }
+  .entry__sub { font-size: 8.4pt; }
+  .entry ul { margin-top: 1.5pt; font-size: 8.6pt; }
+  .entry li { margin: .06em 0; color: #000; }
+  .skills { gap: 1pt; margin-top: 3pt; font-size: 8.5pt; }
+  .code-line { margin-top: 5pt; font-size: 8.2pt; }
+  .code-line a { border-bottom: 0; }
+  a { color: #000; }
+  .no-print { display: none !important; }
+}
