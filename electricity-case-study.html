@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 
 <head>
 
@@ -26,27 +26,14 @@
         })();
     </script>
 
-    <!-- Font Awesome -->
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    >
-
-    <!-- CSS -->
-    <link
-        rel="stylesheet"
-        href="style.css"
-    >
-
-    <!-- Theme, components and case study styles -->
-    <link
-        rel="stylesheet"
-        href="theme.css"
-    >
+    <!-- Fonts + styles -->
+    <link rel="stylesheet" href="assets/fonts/fonts.css">
+    <link rel="stylesheet" href="assets/case.css">
 
 
-    <!-- Social preview (WhatsApp, LinkedIn, X) -->
-    <meta name="theme-color" content="#06111c">
+
+    <!-- Social preview (WhatsApp, X) -->
+    <meta name="theme-color" content="#f3efe6">
     <meta name="author" content="Abdulrahman Sayed">
 
     <link rel="canonical" href="https://abdulrahmansayed1.github.io/electricity-case-study.html">
@@ -70,6 +57,16 @@
 
 
 <body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.8a10.2 10.2 0 0 0-3.23 19.9c.51.09.7-.22.7-.44v-1.7c-2.84.62-3.44-1.2-3.44-1.2-.46-1.18-1.13-1.5-1.13-1.5-.93-.63.07-.62.07-.62 1.02.07 1.56 1.05 1.56 1.05.9 1.56 2.37 1.11 2.95.85.09-.66.36-1.11.65-1.37-2.27-.26-4.65-1.14-4.65-5.06 0-1.12.4-2.03 1.05-2.75-.11-.26-.46-1.3.1-2.7 0 0 .86-.28 2.8 1.05a9.6 9.6 0 0 1 5.1 0c1.94-1.33 2.8-1.05 2.8-1.05.56 1.4.21 2.44.1 2.7.65.72 1.05 1.63 1.05 2.75 0 3.93-2.39 4.79-4.67 5.05.37.32.7.94.7 1.9v2.82c0 .22.19.54.7.44A10.2 10.2 0 0 0 12 1.8Z"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.2v13.6L19 12 8 5.2Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3.5 6.5h17v11h-17zM4 7l8 6 8-6"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 3.2c4.4 0 7 1 7 2.3s-2.6 2.3-7 2.3-7-1-7-2.3S7.6 3.2 12 3.2ZM5 5.5v13c0 1.3 3.1 2.3 7 2.3s7-1 7-2.3v-13M5 12c0 1.3 3.1 2.3 7 2.3s7-1 7-2.3"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M20.5 13.6A8.5 8.5 0 1 1 10.4 3.5a6.6 6.6 0 0 0 10.1 10.1Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 4.2V2.4M12 21.6v-1.8M4.2 12H2.4M21.6 12h-1.8M6.5 6.5 5.2 5.2M18.8 18.8l-1.3-1.3M17.5 6.5l1.3-1.3M5.2 18.8l1.3-1.3"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+</svg>
 
 
 <!-- ================= NAVBAR ================= -->
@@ -123,7 +120,7 @@
             aria-label="Switch to light mode"
             aria-pressed="false"
         >
-            <i class="fa-solid fa-moon" aria-hidden="true"></i>
+            <svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg>
         </button>
 
     </div>
@@ -149,7 +146,7 @@
     <header class="case-hero">
 
         <a class="case-back" href="index.html#projects">
-            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            <svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg>
             All projects
         </a>
 
@@ -203,12 +200,12 @@
                 target="_blank"
                 rel="noopener noreferrer"
             >
-                <i class="fa-brands fa-github"></i>
+                <svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>
                 Code on GitHub
             </a>
 
             <a class="secondary-btn" href="#demo">
-                <i class="fa-solid fa-play"></i>
+                <svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>
                 Watch the demo
             </a>
 
@@ -528,7 +525,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
             >
-                <i class="fa-brands fa-github"></i>
+                <svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>
                 Repository
             </a>
 
@@ -538,12 +535,12 @@
                 target="_blank"
                 rel="noopener noreferrer"
             >
-                <i class="fa-solid fa-database"></i>
+                <svg class="ico" aria-hidden="true"><use href="#i-database"/></svg>
                 Dataset
             </a>
 
             <a class="secondary-btn" href="index.html#projects">
-                <i class="fa-solid fa-arrow-left"></i>
+                <svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg>
                 Back to projects
             </a>
 
@@ -573,12 +570,12 @@
                 target="_blank"
                 rel="noopener noreferrer"
             >
-                <i class="fa-brands fa-github"></i>
+                <svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>
             </a>
 
 
             <a href="mailto:abdelrahmansayed01120824518@gmail.com">
-                <i class="fa-solid fa-envelope"></i>
+                <svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>
             </a>
 
         </div>

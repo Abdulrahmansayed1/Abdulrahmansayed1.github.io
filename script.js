@@ -239,7 +239,7 @@ document.addEventListener("keydown", (event) => {
 
     if (!toggle) return;
 
-    const icon = toggle.querySelector("i");
+    const icon = toggle.querySelector("use");
 
     const applyTheme = (theme) => {
 
@@ -256,9 +256,10 @@ document.addEventListener("keydown", (event) => {
         );
 
         if (icon) {
-            icon.className = theme === "light"
-                ? "fa-solid fa-sun"
-                : "fa-solid fa-moon";
+            icon.setAttribute(
+                "href",
+                theme === "light" ? "#i-moon" : "#i-sun"
+            );
         }
     };
 
