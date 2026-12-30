@@ -1,0 +1,16 @@
+/* Self-hosted: Archivo (display, variable wght 100-900 + wdth 62-125) and Inter (text) */
+@font-face {
+  font-family: 'Archivo';
+  src: url('Archivo-100_900.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('Inter-400.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
