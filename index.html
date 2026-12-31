@@ -197,7 +197,7 @@
 <div class="ticker" aria-hidden="true">
     <div class="ticker__track">
         <div class="ticker__group">
-            <span>4 projects end to end</span>
+            <span>5 projects end to end</span>
             <span>PR-AUC 0.816</span>
             <span>R&sup2; 0.920</span>
             <span>79.5% accuracy</span>
@@ -205,7 +205,7 @@
             <span>Remote or hybrid</span>
         </div>
         <div class="ticker__group">
-            <span>4 projects end to end</span>
+            <span>5 projects end to end</span>
             <span>PR-AUC 0.816</span>
             <span>R&sup2; 0.920</span>
             <span>79.5% accuracy</span>
@@ -220,7 +220,7 @@
 <section class="section section--rule work" id="projects">
 
     <div class="section__head">
-        <p class="eyebrow" data-reveal>Selected work &middot; four projects</p>
+        <p class="eyebrow" data-reveal>Selected work &middot; five projects</p>
         <h2 class="work__title" data-reveal data-plx="80">Work</h2>
         <p class="section__note" data-reveal>
             Each one built end to end: data cleaning, features, models,
@@ -233,6 +233,7 @@
         <button type="button" data-filter="fraud" aria-pressed="false">Fraud</button>
         <button type="button" data-filter="nlp" aria-pressed="false">NLP</button>
         <button type="button" data-filter="timeseries" aria-pressed="false">Time series</button>
+        <button type="button" data-filter="embedded" aria-pressed="false">Embedded</button>
     </div>
 
     <div class="cards">
@@ -377,6 +378,40 @@
 
             <figure class="card__media">
                 <img data-plx-img="12" src="images/electricity-project.webp" alt="Forecast against actual load chart for the electricity project" width="1200" height="528" loading="lazy">
+            </figure>
+        </article>
+
+        <!-- 05 -->
+        <article class="card card--clay" data-cat="embedded" data-reveal>
+            <div class="card__body">
+                <div class="card__top">
+                    <span class="card__idx">05</span>
+                    <span>Embedded &middot; Computer vision &middot; IoT</span>
+                </div>
+
+                <h3 class="card__title">Smart Garage Control Center</h3>
+
+                <div class="card__pars">
+                    <p><span>Problem</span>A garage gate opens for anyone holding the remote, with no idea which car is at the door. The team wanted it to open only for a car whose plate is on an authorized list, and to run entirely on the local Wi-Fi network.</p>
+                    <p><span>Approach</span>A ten-person team, four parts: an ESP32 controller, an Android phone running IP Webcam, a FastAPI server with YOLOv8 and EasyOCR, and a web dashboard. My part was the hardware wiring and part of the ESP32 firmware: the motor driver, the ultrasonic sensor, the relay, the buzzer, the HTTP endpoints and the gate state machine.</p>
+                    <p><span>Result</span>A working prototype. Presence detection starts the workflow, and the gate opens only after a plate match, with the fan running on entry and the buzzer warning while the gate moves. No accuracy or speed figures are claimed here, because none were measured.</p>
+                </div>
+
+                <dl class="card__metrics">
+                    <div><dt>Team</dt><dd data-count="10" data-dec="0">10</dd></div>
+                    <div><dt>Parts</dt><dd data-count="4" data-dec="0">4</dd></div>
+                    <div><dt>Motors</dt><dd data-count="2" data-dec="0">2</dd></div>
+                </dl>
+
+                <ul class="card__tech"><li>C++</li><li>ESP32</li><li>Arduino</li><li>PlatformIO</li></ul>
+
+                <div class="card__actions">
+                    <a class="chip chip--primary" href="https://github.com/Abdulrahmansayed1/smart-garage-control-center" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-github"/></svg> GitHub</a>
+                </div>
+            </div>
+
+            <figure class="card__media">
+                <img data-plx-img="12" src="images/smart-garage-project.webp" alt="Cardboard model of the garage with the wiring inside its control box" width="1200" height="750" loading="lazy">
             </figure>
         </article>
 
