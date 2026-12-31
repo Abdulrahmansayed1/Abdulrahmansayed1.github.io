@@ -197,7 +197,7 @@
 <div class="ticker" aria-hidden="true">
     <div class="ticker__track">
         <div class="ticker__group">
-            <span>5 projects end to end</span>
+            <span>6 projects end to end</span>
             <span>PR-AUC 0.816</span>
             <span>R&sup2; 0.920</span>
             <span>79.5% accuracy</span>
@@ -205,7 +205,7 @@
             <span>Remote or hybrid</span>
         </div>
         <div class="ticker__group">
-            <span>5 projects end to end</span>
+            <span>6 projects end to end</span>
             <span>PR-AUC 0.816</span>
             <span>R&sup2; 0.920</span>
             <span>79.5% accuracy</span>
@@ -220,7 +220,7 @@
 <section class="section section--rule work" id="projects">
 
     <div class="section__head">
-        <p class="eyebrow" data-reveal>Selected work &middot; five projects</p>
+        <p class="eyebrow" data-reveal>Selected work &middot; six projects</p>
         <h2 class="work__title" data-reveal data-plx="80">Work</h2>
         <p class="section__note" data-reveal>
             Each one built end to end: data cleaning, features, models,
@@ -234,6 +234,7 @@
         <button type="button" data-filter="nlp" aria-pressed="false">NLP</button>
         <button type="button" data-filter="timeseries" aria-pressed="false">Time series</button>
         <button type="button" data-filter="embedded" aria-pressed="false">Embedded</button>
+        <button type="button" data-filter="cv" aria-pressed="false">Computer Vision</button>
     </div>
 
     <div class="cards">
@@ -412,6 +413,40 @@
 
             <figure class="card__media">
                 <img data-plx-img="12" src="images/smart-garage-project.webp" alt="Cardboard model of the garage with the wiring inside its control box" width="1200" height="750" loading="lazy">
+            </figure>
+        </article>
+
+        <!-- 06 -->
+        <article class="card card--lilac" data-cat="cv" data-reveal>
+            <div class="card__body">
+                <div class="card__top">
+                    <span class="card__idx">06</span>
+                    <span>Computer vision &middot; Real-time &middot; University team project</span>
+                </div>
+
+                <h3 class="card__title">Face Filter Studio</h3>
+
+                <div class="card__pars">
+                    <p><span>Problem</span>A live webcam feed with nothing on it. The team wanted a desktop app that finds a face in every frame, keeps filters sitting on the right landmarks while the head moves, and switches filters from the keyboard without a separate GUI.</p>
+                    <p><span>Approach</span>A ten-person team, ten Python modules sharing one camera stream: capture, MediaPipe Face Landmarker detection, overlay positioning, virtual eyewear, facial-hair overlays, creative AR effects, keyboard controls, and photo and video capture. My part was the image-processing and visual-effects module, effects.py: black and white, sepia, brightness and contrast, and skin smoothing.</p>
+                    <p><span>Result</span>A working application: thirteen keyboard-selected filters and effects, photos saved as PNG and video recorded to file, with the test cases and expected results documented in the repo. No accuracy or speed figures are claimed here, because none were measured.</p>
+                </div>
+
+                <dl class="card__metrics">
+                    <div><dt>Team</dt><dd data-count="10" data-dec="0">10</dd></div>
+                    <div><dt>Modules</dt><dd data-count="10" data-dec="0">10</dd></div>
+                    <div><dt>Filters</dt><dd data-count="13" data-dec="0">13</dd></div>
+                </dl>
+
+                <ul class="card__tech"><li>Python</li><li>OpenCV</li><li>MediaPipe</li><li>NumPy</li></ul>
+
+                <div class="card__actions">
+                    <a class="chip chip--primary" href="https://github.com/Abdulrahmansayed1/face-filter-studio" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-github"/></svg> GitHub</a>
+                </div>
+            </div>
+
+            <figure class="card__media">
+                <img data-plx-img="12" src="images/face-filter-pipeline.webp" alt="Diagram of the Face Filter Studio pipeline: webcam frame, face landmarks, overlays and image effects, then preview, photo and video output" width="1200" height="750" loading="lazy">
             </figure>
         </article>
 
